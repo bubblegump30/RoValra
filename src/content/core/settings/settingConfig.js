@@ -2833,6 +2833,15 @@ export const SETTINGS_CONFIG = {
                 type: 'checkbox',
                 default: false,
             },
+            deeplinkLaunchOverrideEnabled: {
+                label: 'Launch Roblox Through Deeplinks',
+                description: [
+                    "Overrides Roblox's launching so every join opens the client through roblox:// deeplinks instead.",
+                    'This can be less reliable than the normal launcher.',
+                ],
+                type: 'checkbox',
+                default: false,
+            },
             disableThumbnailProfileFrame: {
                 label: 'Disable Roblox Thumbnail Profile Frames',
                 description: [
@@ -3136,7 +3145,11 @@ export const SETTINGS_CONFIG = {
                 ],
                 type: 'checkbox',
                 default: false,
-                exclusiveWith: ['spoofAsStudio', 'spoofAsOnline'],
+                exclusiveWith: [
+                    'spoofAsStudio',
+                    'spoofAsOnline',
+                    'spoofAsGame',
+                ],
                 contributors: ['447170745', '109176680'],
             },
             spoofAsStudio: {
@@ -3148,7 +3161,11 @@ export const SETTINGS_CONFIG = {
                 ],
                 type: 'checkbox',
                 default: false,
-                exclusiveWith: ['spoofAsOffline', 'spoofAsOnline'],
+                exclusiveWith: [
+                    'spoofAsOffline',
+                    'spoofAsOnline',
+                    'spoofAsGame',
+                ],
                 contributors: ['447170745', '109176680'],
             },
         },
@@ -3808,6 +3825,32 @@ export const SETTINGS_CONFIG = {
                 ],
                 type: 'checkbox',
                 default: false,
+            },
+            spoofAsGame: {
+                label: 'LARP MODE ACTIVATED!',
+                description: [
+                    'Roblox has been ghosting my report on this silly for MONTHS.......',
+                ],
+                type: 'checkbox',
+                default: false,
+                allowedUserIds: ['447170745'],
+                exclusiveWith: ['spoofAsOffline', 'spoofAsStudio'],
+                childSettings: {
+                    spoofAsGamePlaceId: {
+                        label: 'Place ID',
+                        description: [''],
+                        type: 'input',
+                        default: null,
+                        placeholder: 'Enter Place ID here...',
+                    },
+                    spoofAsGameUniverseId: {
+                        label: 'Universe ID',
+                        description: [''],
+                        type: 'input',
+                        default: null,
+                        placeholder: 'Enter Universe ID here...',
+                    },
+                },
             },
             alwaysShowDeveloperSettings: {
                 label: ['Always show RoValra developer settings tab'],
