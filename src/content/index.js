@@ -59,6 +59,7 @@ import { init as initHideMessageCount } from './features/sitewide/hideMessageCou
 import { init as initDebugOverlay } from './features/developer/debugOverlay.js';
 import { init as initChannelOverlay } from './features/play/channelOverlay.js';
 import { init as initServerLocationOverlay } from './features/play/serverLocationOverlay.js';
+import { init as initCloudPlay } from './features/play/cloudPlay.js';
 import { init as initTopbarLayout } from './features/sitewide/topbarLayout.js';
 import { init as initFriendUsernames } from './features/sitewide/friendUsernames.js';
 import { init as initRobloxAdminBadges } from './features/sitewide/robloxAdminBadges.js';
@@ -71,6 +72,7 @@ import { init as initVoiceBanIndicator } from './features/sitewide/voiceBanIndic
 import { initNotificationCenter as initReceiveRobuxNotificationCenter } from './features/plus/sendRobux.js';
 import { initSitewide as initSitewideAppThemesOnProfiles } from './features/profile/appThemesOnProfiles.js';
 import { init as initQuickPrivacyTogglesNav } from './features/navigation/privacyToggles.js';
+import { init as initAccountSwitcher } from './features/navigation/accountSwitcher.js';
 import { init as initCustomScrollbar } from './features/sitewide/customScrollbar.js';
 import { init as initRoValraIncidentTracker } from './features/navigation/serviceincidentnotice.js';
 import { init as initRoGoldWarning } from './features/sitewide/roGoldWarning.js';
@@ -83,6 +85,7 @@ import { init as initAvatarRotator } from './features/avatar/avatarRotator.js';
 import { init as initMultiEquip } from './features/avatar/multiEquip.js';
 import { init as initBodyColors } from './features/avatar/bodyColors.js';
 import { init as initGameOutfits } from './features/avatar/gameOutfits.js';
+import { init as initAdvancedAvatarTab } from './features/avatar/advancedTab.js';
 
 // Catalog
 import { init as initBetterGraphs } from './features/catalog/betterGraphs.js';
@@ -100,6 +103,7 @@ import { init as initRoValraAdBadge } from './features/catalog/rovalraAdBadge.js
 import { init as initFortyMethodIndicator } from './features/catalog/fortyMethodIndicator.js';
 import { init as initItemTrading } from './features/catalog/ItemTrading.js';
 import { init as initLastEquipped } from './features/catalog/lastEquipped.js';
+import { init as initOwnedSince } from './features/catalog/ownedSince.js';
 import { init as initImprovedAttributes } from './features/catalog/improvedAttributes.js';
 import { init as initOwnedItemPrice } from './features/catalog/ownedItemPrice.js';
 import { init as initItemRender } from './features/catalog/ItemRender.js';
@@ -157,6 +161,10 @@ import { init as initAntiBots } from './features/groups/Antibots.js';
 import { init as initPendingRobux } from './features/groups/pendingRobux.js';
 import { init as initDraggableGroups } from './features/groups/draggableGroups.js';
 import { init as initBulkLeaveGroups } from './features/groups/bulkLeave.js';
+import {
+    init as initPendingGroupsTab,
+    resetTabOutsideCommunities as resetPendingGroupsTab,
+} from './features/groups/pendingGroupsTab.js';
 import { init as initPlaceVisits } from './features/groups/placevisits.js';
 import { init as initGroupCreateDate } from './features/groups/createDate.js';
 import { init as initGroupPendingFunds } from './features/groups/groupPendingFunds.js';
@@ -199,6 +207,7 @@ import { init as initIdVerificationBadge } from './features/profile/header/idVer
 import { init as initAgeVerificationBadge } from './features/profile/header/ageVerificationBadge.js';
 import { init as initFriendsSince } from './features/profile/friends/friendsSince.js';
 import { init as initFriendRequestFilters } from './features/profile/friends/friendRequestFilters.js';
+import { init as initFriendRequestCards } from './features/profile/friends/friendRequestCards.js';
 import { init as initMutualFriends } from './features/profile/friends/mutualFriends.js';
 import { init as initUnfriend } from './features/profile/friends/unfriend.js';
 import { init as initUnfriendDetector } from './features/profile/friends/unfriendDetector.js';
@@ -329,6 +338,7 @@ const featureRoutes = [
             initDebugOverlay,
             initChannelOverlay,
             initServerLocationOverlay,
+            initCloudPlay,
             initVoiceBanIndicator,
             initTopbarLayout,
             initFriendUsernames,
@@ -342,6 +352,7 @@ const featureRoutes = [
             initGameOutfits,
             initSitewideAppThemesOnProfiles,
             initQuickPrivacyTogglesNav,
+            initAccountSwitcher,
             initCustomScrollbar,
             initRoValraIncidentTracker,
             initRoGoldWarning,
@@ -374,6 +385,7 @@ const featureRoutes = [
             initParentItem,
             initItemTrading,
             initLastEquipped,
+            initOwnedSince,
             initImprovedAttributes,
             initOwnedItemPrice,
             initItemRender,
@@ -407,10 +419,14 @@ const featureRoutes = [
             initRevenue,
         ],
     },
+    {
+        paths: ['*'],
+        features: [resetPendingGroupsTab],
+    },
     // Communities list page (My Communities) — matches /communities and /communities/...
     {
         paths: ['/communities'],
-        features: [initBulkLeaveGroups],
+        features: [initBulkLeaveGroups, initPendingGroupsTab],
     },
     // Game pages
     {
@@ -478,6 +494,7 @@ const featureRoutes = [
             initAvatarRotator,
             initMultiEquip,
             initBodyColors,
+            initAdvancedAvatarTab,
         ],
     },
     // Roblox Plus Page
@@ -511,6 +528,7 @@ const featureRoutes = [
             initFriendsSince,
             initFriendLabelsFriendsPage,
             initFriendRequestFilters,
+            initFriendRequestCards,
             initMutualFriends,
             initUnfriend,
             initBulkBadgeRemover,

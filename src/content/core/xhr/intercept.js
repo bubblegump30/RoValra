@@ -23,6 +23,8 @@ const LayeredAssetTypes = [64, 65, 66, 67, 68, 69, 70, 71, 72, 41];
     const TRADE_DETAILS_API_URL = 'https://trades.roblox.com/v2/trades/';
     const TRADES_LIST_API_URL = 'https://trades.roblox.com/v1/trades/';
     const GROUP_ROLES_API_HOST = 'groups.roblox.com';
+    const FRIEND_REQUESTS_API_URL =
+        'https://friends.roblox.com/v1/my/friends/requests';
     const GROUP_ROLES_API_PATH = /^\/v1\/users\/(\d+)\/groups\/roles$/;
     const PROFILE_API_URL =
         'https://apis.roblox.com/profile-platform-api/v1/profiles/get';
@@ -656,6 +658,20 @@ const LayeredAssetTypes = [64, 65, 66, 67, 68, 69, 70, 71, 72, 41];
         document.dispatchEvent(
             new CustomEvent('rovalra-group-roles-response', {
                 detail: { userId, data },
+            }),
+        );
+    }
+
+    function dispatchFriendRequestsResponse(url, data) {
+        if (!Array.isArray(data?.data)) return;
+        let cursor = null;
+        try {
+            cursor = new URL(url).searchParams.get('cursor') || null;
+        } catch (e) {}
+
+        document.dispatchEvent(
+            new CustomEvent('rovalra-friend-requests-response', {
+                detail: { cursor, data },
             }),
         );
     }
@@ -1775,6 +1791,13 @@ const LayeredAssetTypes = [64, 65, 66, 67, 68, 69, 70, 71, 72, 41];
                     .then((d) => dispatchGroupRolesResponse(requestUrl, d))
                     .catch(() => {});
             }
+            if (requestUrl.startsWith(FRIEND_REQUESTS_API_URL)) {
+                response
+                    .clone()
+                    .json()
+                    .then((d) => dispatchFriendRequestsResponse(requestUrl, d))
+                    .catch(() => {});
+            }
         }
 
         return response;
@@ -2081,6 +2104,11 @@ const LayeredAssetTypes = [64, 65, 66, 67, 68, 69, 70, 71, 72, 41];
                         );
                     if (getGroupRolesRequestUserId(url))
                         dispatchGroupRolesResponse(
+                            url,
+                            JSON.parse(xhr.responseText),
+                        );
+                    if (url.startsWith(FRIEND_REQUESTS_API_URL))
+                        dispatchFriendRequestsResponse(
                             url,
                             JSON.parse(xhr.responseText),
                         );
@@ -2529,8 +2557,133 @@ const LayeredAssetTypes = [64, 65, 66, 67, 68, 69, 70, 71, 72, 41];
         );
     }
 
+    function setupPendingGroupsRenderer() {
+        const HOST_SELECTOR = '[group-react-groups-list] .groups-list-new';
+
+        function findGroupsListFibers() {
+            const host = document.querySelector(HOST_SELECTOR);
+            let fiber = getReactFiber(host);
+            let listFiber = null;
+            let wrapperFiber = null;
+
+            for (let i = 0; fiber && i < 25; i++, fiber = fiber.return) {
+                const props = fiber.memoizedProps;
+                if (
+                    !listFiber &&
+                    typeof fiber.type === 'function' &&
+                    Array.isArray(props?.groupsList)
+                ) {
+                    listFiber = fiber;
+                } else if (
+                    listFiber &&
+                    typeof fiber.type === 'function' &&
+                    props?.config
+                ) {
+                    wrapperFiber = fiber;
+                    break;
+                }
+            }
+
+            return listFiber ? { listFiber, wrapperFiber } : null;
+        }
+
+        function sanitizePendingGroup(group) {
+            const id = Number(group?.id);
+            if (!Number.isSafeInteger(id) || id <= 0) return null;
+
+            const name = String(group.name ?? '');
+            const slug =
+                name
+                    .normalize('NFKD')
+                    .replace(/[^a-zA-Z0-9]+/g, '-')
+                    .replace(/^-+|-+$/g, '') || 'unnamed';
+            const members = Number(group.members);
+
+            return {
+                id,
+                name,
+                description: String(group.description ?? ''),
+                groupUrl: `https://www.roblox.com/communities/${id}/${slug}`,
+                groupHasVerifiedBadge: group.groupHasVerifiedBadge === true,
+                ownerHasVerifiedBadge: group.ownerHasVerifiedBadge === true,
+                hasSocialModules: group.hasSocialModules !== false,
+                isOwner: false,
+                isPrimary: false,
+                members: Number.isFinite(members) && members > 0 ? members : 0,
+                role: null,
+            };
+        }
+
+        function respond(containerId, ok, error) {
+            document.dispatchEvent(
+                new CustomEvent('rovalra-pending-groups-rendered', {
+                    detail: { containerId, ok, error },
+                }),
+            );
+        }
+
+        document.addEventListener('rovalra-render-pending-groups', (e) => {
+            const { containerId, groups } = e.detail || {};
+            const container =
+                containerId && document.getElementById(containerId);
+            const React = window.React;
+            const ReactDOM = window.ReactDOM;
+
+            if (!container || !React || !ReactDOM?.render) {
+                respond(containerId, false, 'react-unavailable');
+                return;
+            }
+
+            const fibers = findGroupsListFibers();
+            if (!fibers) {
+                respond(containerId, false, 'component-not-found');
+                return;
+            }
+
+            try {
+                const { listFiber, wrapperFiber } = fibers;
+                const listElement = React.createElement(listFiber.type, {
+                    ...listFiber.memoizedProps,
+                    groupsList: (Array.isArray(groups) ? groups : [])
+                        .map(sanitizePendingGroup)
+                        .filter(Boolean),
+                    currentGroup: null,
+                    isLoadingGroups: false,
+                    loadFailure: false,
+                });
+
+                const tree = wrapperFiber
+                    ? React.createElement(
+                          wrapperFiber.type,
+                          {
+                              ...wrapperFiber.memoizedProps,
+                              children: undefined,
+                          },
+                          listElement,
+                      )
+                    : listElement;
+
+                ReactDOM.render(tree, container, () =>
+                    respond(containerId, true),
+                );
+            } catch (error) {
+                respond(containerId, false, String(error?.message || error));
+            }
+        });
+
+        document.addEventListener('rovalra-unmount-pending-groups', (e) => {
+            const container = document.getElementById(e.detail?.containerId);
+            if (container && window.ReactDOM?.unmountComponentAtNode) {
+                try {
+                    window.ReactDOM.unmountComponentAtNode(container);
+                } catch (error) {}
+            }
+        });
+    }
+
     initializeHooks();
     hookCanvasFullscreen();
+    setupPendingGroupsRenderer();
 
     console.log(
         'RoValra: Privacy Spoofing and Multi-Accessory loaded successfully.',

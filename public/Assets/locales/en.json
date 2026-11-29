@@ -493,7 +493,7 @@
         "subtitle": "Underrated games hand picked by the RoValra community.",
         "rotates": "Rotates",
         "suggestOnDiscord": "Suggest underrated games on {{discord}}",
-        "ageRestrictionWarning": "Some of these games may be locked to 16+ because of Roblox's 250 HEP requirement."
+        "ageRestrictionWarning": "Some of these games may be locked to 16+ because of Roblox's 100 HEP requirement."
     },
     "playtime": {
         "topic": "Playtime",
@@ -902,6 +902,13 @@
     "lastEquipped": {
         "label": "Last Equipped"
     },
+    "ownedSince": {
+        "title": "Ownership",
+        "ownedSince": "Owned since",
+        "copyOf": "{{index}} of {{count}}",
+        "unknown": "Couldn't find when you got this item.",
+        "error": "Couldn't load ownership info."
+    },
     "improvedAttributes": {
         "label": "Attributes",
         "attributes": {
@@ -1249,6 +1256,14 @@
                 "invalidImageUrl": "Enter a valid http:// or https:// image URL.",
                 "enablePermission": "Enable {{permission}} permission"
             },
+            "rovalraApi": {
+                "toggle": "Use the RoValra API",
+                "disableTitle": "Disable the RoValra API?",
+                "disableMessage": "RoValra will stop sending any requests to apis.rovalra.com and will stop RoValra from doing an OAuth. The following {{count}} features will be disabled:",
+                "disableFooter": "Your choices for these features are kept and come back if you turn the RoValra API on again.",
+                "disableConfirm": "Disable",
+                "disabledNotice": "Disabled because the RoValra API is turned off."
+            },
             "badges": {
                 "visibility": "Toggle your donation badges visibility."
             },
@@ -1460,6 +1475,18 @@
             "description": "We do not promise support for {{extensions}}."
         }
     },
+    "accountSwitcher": {
+        "title": "Account Switcher",
+        "currentAccount": "Current account",
+        "remove": "Remove account",
+        "addCurrent": "Add this account",
+        "addAnother": "Add another account",
+        "noAccounts": "No accounts saved yet. Add this account to get started.",
+        "permissionNeeded": "The account switcher needs the cookies permission to save and switch accounts.",
+        "grantPermission": "Grant permission",
+        "expired": "That account's session has expired. Remove it and add it again by logging in.",
+        "switchFailed": "Something went wrong, please try again."
+    },
     "privacyToggles": {
         "nav": {
             "tooltip": "Privacy Settings"
@@ -1491,6 +1518,7 @@
     "groupFunds": {
         "loading": "Loading...",
         "pending": "Pending:",
+        "combined": "Combined",
         "noPermissions": "No Permission"
     },
     "navigation": {
@@ -1501,6 +1529,32 @@
         "incidentLearnMore": "Click here to learn more.",
         "incidentHideNotice": "You can hide this notice here",
         "rovalraApi": "RoValra API"
+    },
+    "cloudPlay": {
+        "title": "Cloud Play",
+        "subtitle": "Stream a Roblox experience from Roblox's cloud servers right in your browser. THIS IS CURRENTLY EXPERIMENTAL AND IS ENABLED BY ROVALRA",
+        "notes": {
+            "experimental": "Roblox cloud gaming is still being worked on, so expect bugs. YOU MAY BE LOGGED OUT AFTER USING THIS DUE TO IT BEING EXPERIMENTAL",
+            "keyboard": "Keyboard controls are limited for now.",
+            "exit": "Use the Exit button in the top right corner to leave the session."
+        },
+        "placeId": "Place ID",
+        "device": "Device type",
+        "play": "Play",
+        "fullscreen": "Fullscreen",
+        "exit": "Exit",
+        "requesting": "Requesting a cloud server...",
+        "connecting": "Connecting...",
+        "disconnected": "The cloud session ended.",
+        "failed": "Couldn't start a cloud session: {{error}}",
+        "invalidPlaceId": "Enter a valid place ID.",
+        "logoutWarning": {
+            "title": "Before you play",
+            "message": "Cloud Play signs in to Roblox on a official Roblox cloud server with your account. When your play session ends, you may be logged out of Roblox and need to log in again. Due to account protections. If you don't trust this DON'T USE THE FEATURE",
+            "agree": "I agree"
+        },
+        "noCandidates": "Your browser didn't provide any network address for the stream. A WebRTC privacy setting (like uBlock Origin's \"Prevent WebRTC from leaking local IP addresses\" or Brave's WebRTC policy) can block it.",
+        "timedOut": "Couldn't connect to the cloud server ({{state}})."
     },
     "sidebarCollapse": {
         "collapseSidebar": "Collapse sidebar",
@@ -1557,7 +1611,9 @@
         "pillLabel": "{{count}} Friends own",
         "pillTooltip": "See which friends own this item",
         "overlayTitle": "{{count}} Friends own this item",
-        "unknownUser": "User {{id}}"
+        "unknownUser": "User {{id}}",
+        "copies": "{{count}} copies",
+        "ownedSinceHidden": "Inventory hidden"
     },
     "regionPlayButton": {
         "ariaLabel": "Select or Join Preferred Server Region",
@@ -1966,6 +2022,9 @@
         "rowMeta": "{{role}} · {{members}} members",
         "error": "Couldn't load this user's programs!"
     },
+    "friendRequestCards": {
+        "sent": "Sent"
+    },
     "friendRequestFilters": {
         "title": "Request Filters",
         "filters": "Filters",
@@ -2017,7 +2076,6 @@
             "joined": "Join Date"
         },
         "footer": {
-            "sent": "Sent",
             "joined": "Joined",
             "mutuals": "{{count}} mutual friends",
             "friends": "{{count}} friends",
@@ -2121,6 +2179,13 @@
         "bulkLeave": "Bulk Leave",
         "exitBulkMode": "Exit Bulk Mode",
         "successMessage": "Successfully left {{successCount}}/{{totalCount}} communities!"
+    },
+    "pendingGroups": {
+        "joined": "Joined",
+        "pending": "Pending",
+        "loading": "Loading pending communities...",
+        "empty": "You have no pending community join requests.",
+        "loadFailed": "Failed to load pending communities."
     },
     "purchasePrompt": {
         "balanceAfter": "Your balance after this transaction will be"
@@ -2698,6 +2763,104 @@
             "addCustom": "Pick a custom color",
             "savedColor": "{{hex}}, right click to remove",
             "applyFailed": "Could not update your body colors. Try again in a moment."
+        },
+        "advanced": {
+            "button": "Advanced",
+            "title": "Advanced Editor",
+            "loading": "Loading...",
+            "credit": "Real-time preview made using {{name}}",
+            "creditName": "RoAvatar",
+            "idle": {
+                "pause": "Pause idle animation",
+                "play": "Play idle animation"
+            },
+            "tabs": {
+                "assets": "Items",
+                "scalable": "Scalable",
+                "thumbnails": "Thumbnails"
+            },
+            "views": {
+                "free": "3D",
+                "avatar": "Full Body",
+                "headshot": "Headshot"
+            },
+            "limits": {
+                "accessories": "Accessories {{used}}/{{max}}",
+                "layered": "Layered Clothing {{used}}/{{max}}"
+            },
+            "assets": {
+                "addPlaceholder": "Add an item by name or asset ID",
+                "noResults": "No owned items match that name. Press Enter on an asset ID to add it directly.",
+                "empty": "You are not wearing any items.",
+                "order": "Layer {{order}}",
+                "edit": "Adjust",
+                "remove": "Remove"
+            },
+            "asset": {
+                "back": "Back to items",
+                "orderHint": "Higher layers are worn on top of lower ones.",
+                "order": "Layer",
+                "scale": "Scale",
+                "reset": "Reset to default",
+                "modes": {
+                    "order": "Layer",
+                    "scale": "Scale",
+                    "position": "Position",
+                    "rotation": "Rotation"
+                }
+            },
+            "thumbnails": {
+                "toggle": {
+                    "Avatar": "Customize full body thumbnail",
+                    "AvatarHeadShot": "Customize headshot thumbnail"
+                },
+                "hint": "Switch between Full Body and Headshot under the preview to edit each thumbnail. Full Body is previewed live; Headshot shows your real Roblox headshot, which updates once Roblox has regenerated it after each change.",
+                "emote": "Emote",
+                "emotePlaceholder": "Set an emote by asset ID",
+                "removeEmote": "Remove emote",
+                "noEmotes": "You don't own any emotes.",
+                "fieldOfViewDeg": "Field of view",
+                "yRotDeg": "Rotation",
+                "distanceScale": "Distance",
+                "reset": "Reset thumbnail",
+                "updating": "Waiting for Roblox to update the thumbnail..."
+            },
+            "errors": {
+                "alreadyWearing": "You are already wearing this item.",
+                "notWearable": "This item can't be worn.",
+                "layeredLimit": "You are wearing the maximum amount of layered clothing. Remove one to add another.",
+                "accessoryLimit": "You are wearing the maximum amount of accessories. Remove one to add another.",
+                "invalidAssetId": "Enter a valid asset ID.",
+                "assetNotFound": "Could not find that item.",
+                "notOwned": "You don't own this item.",
+                "notEmote": "That item is not an emote.",
+                "invalidAssets": "Roblox didn't allow these items: {{names}}",
+                "add": "Could not add the item. Try again in a moment.",
+                "remove": "Could not remove the item. Try again in a moment.",
+                "update": "Could not update the item. Try again in a moment.",
+                "thumbnail": "Could not update your thumbnail. Try again in a moment.",
+                "loadAvatar": "Could not load your avatar.",
+                "preview": "The 3D preview could not be started on this device."
+            },
+            "scalable": {
+                "hint": "The items you're wearing that can be scaled, moved and rotated. Click one to adjust it.",
+                "searchPlaceholder": "Search your worn scalable items",
+                "all": "All",
+                "count_one": "{{formatted}} item",
+                "count_other": "{{formatted}} items",
+                "none": "You aren't wearing any scalable items. Hats and face, neck, shoulder, front and back accessories can be adjusted.",
+                "types": {
+                    "Hat": "Hats",
+                    "HairAccessory": "Hair",
+                    "FaceAccessory": "Face",
+                    "NeckAccessory": "Neck",
+                    "ShoulderAccessory": "Shoulder",
+                    "FrontAccessory": "Front",
+                    "BackAccessory": "Back",
+                    "WaistAccessory": "Waist"
+                },
+                "noMatches": "No worn scalable items match that search."
+            }
         }
     },
     "pinnedFriends": {
