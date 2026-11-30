@@ -108,6 +108,7 @@ import { init as initImprovedAttributes } from './features/catalog/improvedAttri
 import { init as initOwnedItemPrice } from './features/catalog/ownedItemPrice.js';
 import { init as initItemRender } from './features/catalog/ItemRender.js';
 import { init as initFriendOwnership } from './features/catalog/friendOwnership.js';
+import { init as initHiddenCatalog } from './features/catalog/hiddenCatalog.js';
 
 // Games
 import { init as initBotDetector } from './features/games/about/botDetector.js';
@@ -137,6 +138,7 @@ import { init as initHeatmap } from './features/games/tab/updateHistory.js';
 import { init as initTotalSpentGames } from './features/games/tab/totalSpentGames.js';
 import { init as initEvents } from './features/games/about/events.js';
 import { init as initUnderReviewPill } from './features/games/underReviewPill.js';
+import { init as initFriendsPlayed } from './features/games/friendsPlayed.js';
 // transactions
 import { init as initTotalSpent } from './features/transactions/totalspent.js';
 import { init as initSpending } from './features/transactions/spending.js';
@@ -373,6 +375,15 @@ const featureRoutes = [
         paths: ['/game-pass/'],
         features: [initGamePassViewer],
     },
+    {
+        paths: [
+            '/catalog',
+            '/bundles/',
+            '/hidden-catalog/',
+            '/hidden-bundles/',
+        ],
+        features: [initHiddenCatalog],
+    },
     // Catalog and bundle pages
     {
         paths: ['/catalog', '/bundles'],
@@ -450,6 +461,7 @@ const featureRoutes = [
             initAutoFriendsAllowed,
             initCatalogExplorer,
             initUnderReviewPill,
+            initFriendsPlayed,
             initGameStatTimestamps,
         ],
     },
