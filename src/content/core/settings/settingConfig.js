@@ -1,4 +1,5 @@
 import {
+    DEVEX_PAYOUT_METHOD_OPTIONS,
     ROBUX_FIAT_ESTIMATE_DEFAULT_GRADIENT,
     TRANSACTION_FIAT_CURRENCY_OPTIONS,
     TRANSACTION_FIAT_RATE_OPTIONS,
@@ -426,6 +427,15 @@ export const SETTINGS_CONFIG = {
                         default: false,
                     },
                 },
+            },
+            hidePlayInBrowserEnabled: {
+                label: 'Hide Play in Browser Button',
+                description: [
+                    'Hides the "Play in browser" button and its beta notice on experience pages.',
+                ],
+                type: 'checkbox',
+                default: false,
+                contributors: ['4502342102'],
             },
             QuickPlayEnable: {
                 label: 'Quick Play Button',
@@ -1515,12 +1525,36 @@ export const SETTINGS_CONFIG = {
                 ],
                 type: 'checkbox',
                 default: true,
-                contributors: ['1388867949', '447170745'],
+                contributors: ['1388867949', '447170745', '127238'],
                 childSettings: {
                     robloxGroupFeaturesEnabled: {
                         label: 'Roblox Group Badges',
                         description: [
                             'Enables Badges for groups, like star creator program, Roblox Community feedback Program etc.',
+                        ],
+                        type: 'checkbox',
+                        default: true,
+                    },
+                    rovalraTeamBadgesEnabled: {
+                        label: 'Team Badges',
+                        description: [
+                            'Shows RoValra team badges, like the creator, contributor, translator, tester and artist badges.',
+                        ],
+                        type: 'checkbox',
+                        default: true,
+                    },
+                    donatorBadgesEnabled: {
+                        label: 'Donator Badges',
+                        description: [
+                            'Shows donator tier badges for people who donated to RoValra.',
+                        ],
+                        type: 'checkbox',
+                        default: true,
+                    },
+                    customProfileBadgesEnabled: {
+                        label: 'Custom Badges',
+                        description: [
+                            'Shows custom profile badges that donators got from RoValra.',
                         ],
                         type: 'checkbox',
                         default: true,
@@ -1618,7 +1652,7 @@ export const SETTINGS_CONFIG = {
                 ],
                 type: 'checkbox',
                 default: true,
-                contributors: [48255812],
+                contributors: [48255812, 1564574922],
                 childSettings: {
                     profileFrameChoice: {
                         label: 'Profile Frames',
@@ -1849,7 +1883,7 @@ export const SETTINGS_CONFIG = {
                 ],
                 type: 'checkbox',
                 default: true,
-                contributors: ['127238'],
+                contributors: ['127238', '48255812'],
             },
             homeLayoutEnabled: {
                 label: 'Home Layout',
@@ -2162,6 +2196,21 @@ export const SETTINGS_CONFIG = {
                         ],
                         type: 'checkbox',
                         default: false,
+                    },
+                    devexEstimateEnabled: {
+                        label: 'DevEx Earnings Estimate',
+                        description:
+                            'Shows your estimated DevEx earnings on the Monetization overview and next to Robux in its charts.',
+                        type: 'checkbox',
+                        default: true,
+                    },
+                    devexPayoutMethod: {
+                        label: 'DevEx Payment Method',
+                        description:
+                            'Your DevEx portal payment method. RoValra takes its fee, your US tax withholding and the exchange fee out of DevEx estimates.',
+                        type: 'select',
+                        options: DEVEX_PAYOUT_METHOD_OPTIONS,
+                        default: 'paypal',
                     },
                 },
             },
@@ -3903,6 +3952,33 @@ export const SETTINGS_CONFIG = {
                     },
                 },
             },
+            serverControlsEnabled: {
+                label: 'Server Controls',
+                description: [
+                    'Adds server actions to the menu on experience pages you manage.',
+                ],
+                type: 'checkbox',
+                default: true,
+                contributors: ['4975603156'],
+                childSettings: {
+                    serverControlsRestartEnabled: {
+                        label: 'Restart servers for updates',
+                        description: [
+                            'Closes servers running an old version and moves players to the latest version.',
+                        ],
+                        type: 'checkbox',
+                        default: true,
+                    },
+                    serverControlsShutdownEnabled: {
+                        label: 'Shut down all servers',
+                        description: [
+                            'Closes every server of the experience, including servers on the latest version.',
+                        ],
+                        type: 'checkbox',
+                        default: true,
+                    },
+                },
+            },
             viewIdEnabled: {
                 label: 'View Bundled IDs',
                 description:
@@ -3936,6 +4012,23 @@ export const SETTINGS_CONFIG = {
                 type: 'checkbox',
                 default: true,
                 contributors: ['447170745', '126448532'],
+            },
+            FavoriteAssetEnabled: {
+                label: 'Creator Store Favourite Button',
+                description: [
+                    'This feature adds a favourite button to assets on the creator store page allowing you to favourite assets like decals and models.'],
+                type: 'checkbox',
+                default: true,
+                contributors: ['55495469'],
+                  },
+            DownloadVersionHistoryEnabled: {
+                label: 'Place Version History Download Button',
+                description: [
+                    'Adds a download button on the place version history page.',
+                ],
+                type: 'checkbox',
+                default: true,
+                contributors: ['55495469'],
             },
             offSaleCreatePageEnabled: {
                 label: 'Off-sale Creator Store pages',

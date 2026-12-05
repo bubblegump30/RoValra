@@ -2992,7 +2992,7 @@ async function loadTopDonators() {
 function renderAnonToggleArea(container, info) {
     container.innerHTML = '';
     container.style.cssText =
-        'display: flex; align-items: center; gap: 8px; background-color: var(--rovalra-container-background-color, rgba(0,0,0,0.1)); padding: 4px 10px; border-radius: 20px; border: 1px solid var(--rovalra-border-color);';
+        'display: flex; align-items: center; gap: 8px; background-color: var(--rovalra-container-background-color, rgba(0,0,0,0.1)); padding: 4px 10px; border-radius: 20px !important; border: 1px solid var(--rovalra-border-color);';
 
     const thumb = createThumbnailElement(info.thumb, info.name, '', {
         width: '24px',
@@ -3063,6 +3063,13 @@ export const buttonData = [
                                             <br />
                                             <a href="https://x.com/ValraSwag" target="_blank" class="rovalra-x-link">
                                                 <icon>twitter</icon> ${ts('settings.info.x')}
+                                            </a>
+                                        </div>
+                                        <h2 style="margin-bottom: 10px; color: var(--rovalra-main-text-color) !important;">${ts('settings.info.otherProjectsTitle')}</h2>
+                                        <div style="margin-bottom: 20px;">
+                                            <p>${ts('settings.info.roillionDesc')}</p>
+                                            <a href="https://www.roillion.io/" target="_blank" class="rovalra-roillion-link" style="text-decoration: underline; display: inline-flex; align-items: center; gap: 6px;">
+                                                <img src="${getAssets().roillionIcon}" alt="" style="width: 16px; height: 16px;" />www.roillion.io
                                             </a>
                                         </div>
                                     </div>
@@ -4867,7 +4874,7 @@ async function renderDonatorPerks(contentContainer) {
                 const tierBadge = document.createElement('span');
                 tierBadge.dataset.rovalraSkipUsdEstimate = 'true';
                 tierBadge.style.cssText =
-                    'margin-top: 6px; display: inline-flex; align-items: center; gap: 5px; background-color: var(--rovalra-container-background-color, rgba(0,0,0,0.1)); padding: 2px 7px 2px 2px; border-radius: 16px; border: 1px solid var(--rovalra-border-color); color: var(--rovalra-main-text-color); white-space: nowrap; width: fit-content;';
+                    'margin-top: 6px; display: inline-flex; align-items: center; gap: 5px; background-color: var(--rovalra-container-background-color, rgba(0,0,0,0.1)); padding: 2px 7px 2px 2px; border-radius: 16px !important; border: 1px solid var(--rovalra-border-color); color: var(--rovalra-main-text-color); white-space: nowrap; width: fit-content;';
 
                 const img = document.createElement('img');
                 img.src = userThumbUrl;

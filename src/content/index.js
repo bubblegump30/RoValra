@@ -123,6 +123,7 @@ import { init as initFreeBadgeQuota } from './features/games/freeBadgeQuota.js';
 import { init as initServerList } from './features/games/serverlist/serverlist.js';
 import { initRecentServers } from './features/games/serverlist/recentservers.js';
 import { init as initRegionPlayButton } from './features/games/RegionPlayButton.js';
+import { init as initHidePlayInBrowser } from './features/games/hidePlayInBrowser.js';
 import { init as initSubplaces } from './features/games/tab/Subplaces.js';
 import { initServerIdExtraction } from './core/games/servers/serverids.js';
 import { init as initGameTrailers } from './features/games/thumbnails/gametrailers.js';
@@ -138,6 +139,7 @@ import { init as initHeatmap } from './features/games/tab/updateHistory.js';
 import { init as initTotalSpentGames } from './features/games/tab/totalSpentGames.js';
 import { init as initEvents } from './features/games/about/events.js';
 import { init as initUnderReviewPill } from './features/games/underReviewPill.js';
+import { init as initServerControls } from './features/games/serverControls.js';
 import { init as initFriendsPlayed } from './features/games/friendsPlayed.js';
 // transactions
 import { init as initTotalSpent } from './features/transactions/totalspent.js';
@@ -256,6 +258,9 @@ import { loadIconFontsForStrictCsp } from './core/ui/iconFonts.js';
 // create
 import { init as initCreateDownload } from './features/create.roblox.com/download.js';
 import { init as initOffSaleCreatePage } from './features/create.roblox.com/offSaleCreatePage.js';
+import { init as initDevexEstimate } from './features/create.roblox.com/devexEstimate.js';
+import { init as initFavoriteAsset } from './features/create.roblox.com/favoriteAsset.js';
+import { init as initVersionHistoryDownload } from './features/create.roblox.com/versionHistoryDownload.js';
 import { init as initCatalogExplorer } from './features/catalog/explorer.js';
 import {
     enforceSettingOverrides,
@@ -449,6 +454,7 @@ const featureRoutes = [
             initBotDetector,
             initServerList,
             initRegionPlayButton,
+            initHidePlayInBrowser,
             bannertest,
             initGameTrailers,
             quickOutfits,
@@ -461,6 +467,7 @@ const featureRoutes = [
             initAutoFriendsAllowed,
             initCatalogExplorer,
             initUnderReviewPill,
+            initServerControls,
             initFriendsPlayed,
             initGameStatTimestamps,
         ],
@@ -614,10 +621,19 @@ const featureRoutes = [
     },
     // create
     {
+        paths: ['/dashboard/creations/experiences'],
+        features: [initDevexEstimate],
+    },
+    {
+        paths: ['/dashboard/creations'],
+        features: [initVersionHistoryDownload],
+    },
+    {
         paths: ['/store/asset'],
         features: [
             initOffSaleCreatePage,
             initCreateDownload,
+            initFavoriteAsset,
             initCatalogExplorer,
         ],
     },
